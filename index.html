@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>note有料記事 無料部分・目次チェックボード</title>
+<meta name="description" content="note有料記事の無料部分と見出し一覧を貼ると、誰向けか・得られること・根拠・目次・字数などを公開前に点検できる無料ツール。不足項目を直すAI依頼文もコピーできます。データはブラウザ内に保存されます。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>note有料記事 無料部分・目次チェックボード</h1>
+    <p class="subtitle">公開前に、買う人が読める「タイトル・無料部分・目次」だけを点検します。点検は目安で、note公式の基準ではありません。売れることを保証するものでもありません。</p>
+  </div>
+  <div class="top-actions">
+    <button id="btn-sample" type="button">サンプルを入れる</button>
+    <button id="btn-export-json" type="button">JSON書き出し</button>
+    <label class="file-btn">JSON読み込み<input id="file-import" type="file" accept=".json,application/json" hidden></label>
+    <button id="btn-clear" type="button" class="danger-outline">全て消す</button>
+  </div>
+</header>
+
+<main>
+  <section aria-label="記事の入力">
+    <h2>1. 記事を貼る</h2>
+    <div class="row">
+      <label>タイトル<input id="f-title" maxlength="200" placeholder="例：副業の収入・経費を1枚で記録するシート"></label>
+      <label class="price-label">価格（円・任意）<input id="f-price" type="number" min="0" max="1000000" step="10" placeholder="500"></label>
+    </div>
+    <label>無料部分の本文
+      <textarea id="f-free" rows="12" placeholder="有料記事の無料部分（購入前に読める部分）をそのまま貼ってください"></textarea>
+    </label>
+    <p class="note" id="free-count">無料部分：0字</p>
+    <label>見出し一覧（目次・1行に1見出し）
+      <textarea id="f-headings" rows="6" placeholder="例：&#10;はじめに：なぜ記録が続かないのか&#10;記録シートの使い方（3ステップ）&#10;よくある失敗と対処法"></textarea>
+    </label>
+    <p class="note" id="headings-count">見出し：0個</p>
+  </section>
+
+  <section aria-label="公開前チェック">
+    <div class="section-head">
+      <h2>2. 公開前チェック</h2>
+      <p class="score" id="score-text" role="status" aria-live="polite">0 / 12 確認済み</p>
+    </div>
+    <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
+    <p class="note">「自動ヒント」は貼った文章からの目安です。当てはまるかどうかは最後に自分で読んで確認し、チェックを入れてください。</p>
+    <div id="check-list" class="check-list"></div>
+  </section>
+
+  <section aria-label="AI依頼文">
+    <h2>3. 不足を直すAI依頼文をコピー</h2>
+    <p class="note">未チェックの項目だけを直すための依頼文です。ChatGPT・Claudeなど、普段使っているAIに貼って使えます。このツール自体はAI APIを使いません。</p>
+    <textarea id="prompt-out" rows="14" readonly></textarea>
+    <div class="section-actions">
+      <button id="btn-copy-prompt" type="button" class="primary">依頼文をコピー</button>
+      <span id="copy-message" class="message" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="guide" aria-label="使い方">
+    <h2>使い方（3ステップ）</h2>
+    <ol>
+      <li>有料記事の下書きから、タイトル・無料部分・見出し一覧を貼ります。</li>
+      <li>12項目を読み、自動ヒントを参考にしながら当てはまるものにチェックを入れます。</li>
+      <li>残った不足項目について、AI依頼文をコピーして普段のAIに相談するか、自分で書き足します。</li>
+    </ol>
+    <p class="note">買う前に読めるのはタイトル・無料部分・目次です。無料部分に「誰向けか」「悩みへの共感」「読むと得られること」が入っているか、目次で有料部分の中身が具体的に分かるかを見直すための点検です。字数の目安（800字以上）も含め、すべて目安であり、note公式の基準ではありません。</p>
+    <p class="note">入力データはこのブラウザの中だけに保存され、サーバーには送信されません。端末を変える前や定期的に「JSON書き出し」でバックアップしてください。共用端末では、使い終わったら「全て消す」を押してください。</p>
+  </section>
+
+  <section class="funnel" aria-label="作った人の記録">
+    <h2>作った人の記録</h2>
+    <p>このツールは、仕事をしながら副業を仕組み化しようとしている「ただの社会人」が、自分の500円noteの無料部分を公開前に点検するために作りました。無料で使えます。</p>
+    <ul>
+      <li><a href="https://note.com/normal_worker229" target="_blank" rel="noopener">note「ただの社会人」の記事一覧</a></li>
+      <li><a href="https://note.com/normal_worker229/n/n940abaf7288f" target="_blank" rel="noopener">500円noteの無料部分、実際に使った分け方と購入0の記録</a></li>
+      <li><a href="https://note.com/normal_worker229/n/n4e1101f1d99e" target="_blank" rel="noopener">記事テーマの採点シート（500円記事シリーズ1本目）</a></li>
+      <li><a href="https://normalworker922-ux.github.io/note-dashboard/" target="_blank" rel="noopener">無料ツール：note記事の数字記録＆転換率ダッシュボード</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>本ツールは現状のまま提供され、データの消失や記事の売上を保証しません。入力データは利用者のブラウザ内にのみ保存されます。</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
